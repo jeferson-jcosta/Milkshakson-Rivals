@@ -1,7 +1,9 @@
 -- The alert (like a rare-mob alert): class icon, name, level against yours,
 -- guild, your record against him and a RIVAL badge. Movable; rival on/off and
--- close buttons. Not a secure button: no targeting from it (that would make the
--- frame protected and could block it in combat).
+-- close buttons. Clicking it targets the player: a separate secure button laid
+-- over the alert (the alert itself stays a normal frame, so it can still show
+-- and hide in combat). Secure buttons can't be changed in combat, so the click
+-- targets only out of combat; in combat the button hides itself.
 local _, ns = ...
 local L = ns.L
 local A = {}
@@ -9,6 +11,7 @@ ns.Alert = A
 
 local W, H = 330, 74
 local frame, shownKey, hideAt
+local tb                       -- secure "click to target" button over the alert
 local lastAlert = {}          -- key -> time() of the last alert
 
 local CLASS_TEX = "Interface\\TargetingFrame\\UI-Classes-Circles"
@@ -66,6 +69,8 @@ local function Build()
         local l, t = self:GetLeft(), self:GetTop()
         if l and t then ns.Store:Settings().point = { l * s, t * s } end
         Place()
+        local e = shownKey and ns.Store:Get(shownKey)
+        if e then A.TargetOn(e) end
     end)
     frame.icon = frame:CreateTexture(nil, "ARTWORK")
     frame.icon:SetSize(44, 44)
@@ -96,10 +101,74 @@ local function Build()
         if ns.Refresh then ns.Refresh() end
     end)
     frame:SetScript("OnUpdate", function(self)
-        if hideAt and GetTime() > hideAt and not self:IsMouseOver() then self:Hide() end
+        if hideAt and GetTime() > hideAt and not self:IsMouseOver() and not (tb and tb:IsShown() and tb:IsMouseOver()) then
+            self:Hide()
+        end
     end)
+    frame:SetScript("OnHide", function() A.TargetOff() end)
     frame:Hide()
     Place()
+end
+
+-- Secure target button: only touched out of combat.
+local function InCombat() return InCombatLockdown and InCombatLockdown() end
+
+local function BuildTarget()
+    tb = CreateFrame("Button", "MilkshaksonRivalsAlertTarget", UIParent, "SecureActionButtonTemplate")
+    tb:SetFrameStrata("HIGH")
+    tb:RegisterForClicks("AnyUp", "AnyDown")
+    tb:SetAttribute("type", "macro")
+    tb:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+        GameTooltip:SetText(L.CLICK_TARGET, 1, 1, 1)
+        GameTooltip:Show()
+    end)
+    tb:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    tb:Hide()
+end
+
+local function TargetOn(e)
+    if InCombat() or not frame then return false end
+    if not tb then BuildTarget() end
+    local who = e.name and (e.realm and (e.name .. "-" .. e.realm) or e.name)
+    if not who or e.key == "test" then
+        tb:SetAttribute("macrotext", nil)
+        if UnregisterStateDriver then UnregisterStateDriver(tb, "visibility") end
+        tb:Hide()
+        return false
+    end
+    tb:SetAttribute("macrotext", "/targetexact " .. who)
+    -- over the icon and the text, not over the buttons (the right side stays draggable)
+    local l, t = frame:GetLeft(), frame:GetTop()
+    if not (l and t) then return false end
+    tb:ClearAllPoints()
+    tb:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", l + 6, t - 6)
+    tb:SetSize(W - 76, H - 12)
+    tb:SetFrameLevel(frame:GetFrameLevel() + 10)
+    tb:Show()
+    -- the game hides it by itself while you are in combat
+    if RegisterStateDriver then RegisterStateDriver(tb, "visibility", "[combat] hide; show") end
+    return true
+end
+A.TargetOn = TargetOn
+
+local function TargetOff()
+    if not tb or InCombat() then return end
+    if UnregisterStateDriver then UnregisterStateDriver(tb, "visibility") end
+    tb:SetAttribute("macrotext", nil)
+    tb:Hide()
+end
+A.TargetOff = TargetOff
+
+function A:TargetButton() return tb end
+
+-- After combat: the state driver would show the button again; keep it only with the alert.
+function A:OnRegenEnabled()
+    if frame and frame:IsShown() and shownKey then
+        local e = ns.Store:Get(shownKey)
+        if e then TargetOn(e) return end
+    end
+    TargetOff()
 end
 
 function A:Fill(e)
@@ -115,7 +184,8 @@ function A:Fill(e)
         frame.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
     end
     local r, g, b = ClassColor(e.class)
-    frame.name:SetText((e.rival and ("|cffff2020" .. L.RIVAL_BADGE .. "|r ") or "") .. (e.name or "?"))
+    frame.name:SetText((e.rival and ("|cffff2020" .. L.RIVAL_BADGE .. "|r ") or "") .. (e.name or "?")
+        .. (InCombat() and "" or ("  |cff909090" .. L.CLICK_HINT .. "|r")))
     frame.name:SetTextColor(r, g, b)
     local guild = e.guild and ("  <" .. e.guild .. ">") or ""
     frame.sub:SetText(L.ALERT_SUB:format(A.LevelText(e.level, my), my or "?", e.race or "") .. guild)
@@ -142,6 +212,7 @@ function A:Show(e)
     local s = ns.Store:Settings()
     A:Fill(e)
     frame:Show()
+    TargetOn(e)
     hideAt = GetTime() + (s.alertSeconds or 8)
     if s.sound and PlaySound then
         local kit = e.rival and (SOUNDKIT and SOUNDKIT.RAID_WARNING or 8959) or (SOUNDKIT and SOUNDKIT.PVP_WARNING_HORDE) or 8174

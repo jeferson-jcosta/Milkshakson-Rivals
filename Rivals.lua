@@ -299,7 +299,7 @@ ev:SetScript("OnEvent", function(self, event, ...)
         ns:ApplyLocale(settings.locale)
         Build()
         for _, e in ipairs({ "NAME_PLATE_UNIT_ADDED", "PLAYER_TARGET_CHANGED", "UPDATE_MOUSEOVER_UNIT",
-            "PLAYER_FOCUS_CHANGED", "PLAYER_DEAD", "CHAT_MSG_COMBAT_HONOR_GAIN" }) do
+            "PLAYER_FOCUS_CHANGED", "PLAYER_DEAD", "CHAT_MSG_COMBAT_HONOR_GAIN", "PLAYER_REGEN_ENABLED" }) do
             pcall(self.RegisterEvent, self, e)
         end
         ticker = C_Timer.NewTicker(0.5, function() Detect:ScanPlates() end)
@@ -312,6 +312,8 @@ ev:SetScript("OnEvent", function(self, event, ...)
         Detect:Check("mouseover")
     elseif event == "PLAYER_FOCUS_CHANGED" then
         Detect:Check("focus")
+    elseif event == "PLAYER_REGEN_ENABLED" then
+        ns.Alert:OnRegenEnabled()
     elseif event == "PLAYER_DEAD" then
         OnDeath()
     elseif event == "CHAT_MSG_COMBAT_HONOR_GAIN" then

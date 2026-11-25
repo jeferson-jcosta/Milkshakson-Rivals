@@ -4,7 +4,7 @@ Like a rare-mob scanner, but for **PvP**: while you are flagged for PvP, an aler
 
 ## What it does
 
-- **Alert** when an enemy player appears on a nameplate, as your target, mouseover or focus. The same player alerts again only after a few minutes. Off inside battlegrounds/arenas unless you want it.
+- **Alert** (click it to target the player, out of combat) when an enemy player appears on a nameplate, as your target, mouseover or focus. The same player alerts again only after a few minutes. Off inside battlegrounds/arenas unless you want it.
 - **Who killed you**: the enemy player who was targeting you in the last seconds before you died (the game gives addons no combat log on Forever). A death counts as a **gank** when he was 5+ levels above you (option).
 - **Who you killed**: from the game's honorable-kill message.
 - **Rivals**: mark anyone as rival (from the alert or the list); a player who killed you 3 times becomes your rival automatically (option). Rivals get a louder alert and a RIVAL badge.
