@@ -1,0 +1,4 @@
+# Changelog - Milkshakson - Rivals
+
+## 0.1.0
+- First version: alert for enemy-faction players while flagged for PvP (nameplates, target, mouseover, focus), account-wide list of everyone you met, who killed you (enemy targeting you before death), ganks (level difference), your honorable kills, rivals (manual or automatic after N deaths), notes, history with both levels. enUS + ptBR.

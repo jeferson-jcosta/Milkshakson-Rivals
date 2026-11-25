@@ -1,0 +1,25 @@
+## Interface: 16001
+## Title: Milkshakson - Rivals
+## Category: Milkshakson
+## Notes: Alerts you when an enemy-faction player shows up while you are flagged for PvP, and remembers them: who killed you, who you killed, levels, rivals.
+## Notes-ptBR: Avisa quando um jogador da facção inimiga aparece enquanto você está com PvP ativo, e lembra dele: quem te matou, quem você matou, níveis, rivais.
+## Author: JJC
+## Version: 0.1.0
+## IconTexture: Interface\Icons\Ability_DualWield
+## SavedVariables: MilkshaksonRivalsDB
+## AddonCompartmentFunc: MilkshaksonRivals_OnAddonCompartmentClick
+
+Libs\MilkshaksonUI.lua
+
+# Locale system + English (required)
+Locales\Locales.lua
+Locales\enUS.lua
+
+# Language packs (optional)
+Locales\ptBR.lua
+
+Store.lua
+Detect.lua
+Alert.lua
+Rivals.lua
+Options.lua
