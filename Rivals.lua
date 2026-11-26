@@ -39,7 +39,7 @@ local function Dialog(text, withEdit, value, onOK)
         dialog = CreateFrame("Frame", "MilkshaksonRivalsDialog", UIParent, "BackdropTemplate")
         dialog:SetSize(320, 120)
         dialog:SetPoint("CENTER", 0, 120)
-        dialog:SetFrameStrata("DIALOG")
+        dialog:SetFrameStrata("FULLSCREEN_DIALOG")
         dialog:EnableMouse(true)
         if dialog.SetBackdrop then
             dialog:SetBackdrop({ bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
@@ -259,6 +259,10 @@ end
 function ns:Toggle(show)
     if not frame then return end
     if show == nil then show = not frame:IsShown() end
+    -- Above the Settings window when opened from Options (it is HIGH strata).
+    local onTop = SettingsPanel and SettingsPanel:IsShown()
+    frame:SetFrameStrata(onTop and "DIALOG" or "MEDIUM")
+    if show then frame:Raise() end
     frame:SetShown(show)
 end
 
