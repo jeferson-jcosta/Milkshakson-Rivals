@@ -1,4 +1,7 @@
 # Changelog - Milkshakson - Rivals
 
+## Unreleased
+- Options: changing the language changes the options page right away (it used to need /reload) — MilkshaksonUI v9.
+
 ## 0.1.0
 - First version: alert for enemy-faction players (click it to target him, out of combat) while flagged for PvP (nameplates, target, mouseover, focus), account-wide list of everyone you met, who killed you (enemy targeting you before death), ganks (level difference), your honorable kills, rivals (manual or automatic after N deaths), notes, history with both levels. enUS + ptBR.
