@@ -71,6 +71,7 @@ local function Dialog(text, withEdit, value, onOK)
         dialog.edit:SetScript("OnEnterPressed", function() dialog.ok:Click() end)
         dialog.edit:SetScript("OnEscapePressed", function() dialog:Hide() end)
         tinsert(UISpecialFrames, "MilkshaksonRivalsDialog")
+        if ns.Theme then ns.Theme:Skin(dialog, "window", 0); ns.Theme:Skin(dialog, "tree") end
     end
     dialog.text:SetText(text)
     dialog.edit:SetShown(withEdit and true or false)
@@ -173,6 +174,7 @@ local function Build()
     local title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     title:SetPoint("TOPLEFT", 12, -10)
     title:SetText(L.TITLE)
+    if ns.Theme then ns.Theme:Skin(title, "title") end
     local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
     close:SetPoint("TOPRIGHT", 0, 0)
     local opt = CreateFrame("Button", "MilkshaksonRivalsOptionsButton", frame, "UIPanelButtonTemplate")
@@ -252,6 +254,7 @@ local function Build()
     end
     frame:EnableMouseWheel(true)
     frame:SetScript("OnMouseWheel", function(_, d) offset = offset - d * 3; Refresh() end)
+    if ns.Theme then ns.Theme:Skin(frame, "window", 220); ns.Theme:Skin(frame, "tree") end
     frame:Hide()
     Place()
 end
@@ -301,6 +304,7 @@ ev:SetScript("OnEvent", function(self, event, ...)
         Store:Init()
         settings = Store:Settings()
         ns:ApplyLocale(settings.locale)
+        if ns.Theme then ns.Theme:Init(settings) end
         Build()
         for _, e in ipairs({ "NAME_PLATE_UNIT_ADDED", "PLAYER_TARGET_CHANGED", "UPDATE_MOUSEOVER_UNIT",
             "PLAYER_FOCUS_CHANGED", "PLAYER_DEAD", "CHAT_MSG_COMBAT_HONOR_GAIN", "PLAYER_REGEN_ENABLED" }) do

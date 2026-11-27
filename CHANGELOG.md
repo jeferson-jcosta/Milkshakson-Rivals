@@ -1,6 +1,7 @@
 # Changelog - Milkshakson - Rivals
 
 ## Unreleased
+- **Alliance / Horde theme** for the windows (Options > Appearance: my faction / Alliance blue / Horde red), like Trader and Phone.
 - Options: changing the language changes the options page right away (it used to need /reload) — MilkshaksonUI v9.
 
 ## 0.1.0
