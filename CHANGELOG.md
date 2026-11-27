@@ -1,6 +1,8 @@
 # Changelog - Milkshakson - Rivals
 
-## Unreleased
+## 1.0.0
+- **About** button in Options: what the addon does and its commands, in your language (same text as the GitHub and CurseForge pages). MilkshaksonUI v11.
+- First public release (GitHub + CurseForge). **What's new** popup after updates (Options > "What's new").
 - **Alliance / Horde theme** for the windows (Options > Appearance: my faction / Alliance blue / Horde red), like Trader and Phone.
 - Options: changing the language changes the options page right away (it used to need /reload) — MilkshaksonUI v9.
 

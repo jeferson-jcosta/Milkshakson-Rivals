@@ -1,27 +1,58 @@
 # Milkshakson - Rivals
 
-Like a rare-mob scanner, but for **PvP**: while you are flagged for PvP, an alert pops up (with sound) when an **enemy-faction player** shows up — class, level against yours, guild and your **record** against him. Every enemy you meet is remembered.
+**PvP rival tracker and enemy player alert for WoW: Forever** — like a rare scanner, but for enemy players: who showed up, who ganked you, who you killed, and your rivals.
 
-## What it does
+![WoW: Forever](https://img.shields.io/badge/WoW-Forever%201.60.1-orange) ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Languages](https://img.shields.io/badge/lang-English%20%7C%20Portugu%C3%AAs-green)
 
-- **Alert** (click it to target the player, out of combat) when an enemy player appears on a nameplate, as your target, mouseover or focus. The same player alerts again only after a few minutes. Off inside battlegrounds/arenas unless you want it.
-- **Who killed you**: the enemy player who was targeting you in the last seconds before you died (the game gives addons no combat log on Forever). A death counts as a **gank** when he was 5+ levels above you (option).
-- **Who you killed**: from the game's honorable-kill message.
-- **Rivals**: mark anyone as rival (from the alert or the list); a player who killed you 3 times becomes your rival automatically (option). Rivals get a louder alert and a RIVAL badge.
-- **List** (`/riv`): Rivals / Last 24 h / Everyone, search by name, guild, zone or note; hover a row for the history (levels — his and yours —, zone, when); note and delete buttons.
-- Messages also go to the **Milkshakson-Addons** conversation of Milkshakson-Phone when it is installed.
+## Enemy alert
+- While you are flagged for PvP, an alert with sound when an **enemy-faction player** appears: class, **level against yours**, guild and **your record against him**.
+- **Click the alert to target him** (out of combat). Re-alerts only after a few minutes; off in battlegrounds unless you want it.
 
-Only the game's own API is used. No other addon needed.
+## Your PvP history
+- **Who killed you** and **ganks** (5+ levels above you), **who you killed** (honorable kills), with both levels and the zone.
+- **Rivals:** mark anyone, or automatically after 3 deaths to the same player — louder alert and a RIVAL badge.
+- **Everyone you met:** Rivals / Last 24 h / Everyone, search, notes.
+
+## Your way
+- **Alliance / Horde** colors, **What's new** after each update, English and Português.
 
 ## Commands
-
 | Command | |
 | --- | --- |
-| `/riv` (also `/mriv`, `/rivals`, `/mrivals`) | Show / hide the list |
-| `/riv config` | Options |
-| `/riv test` | Test alert (drag it where you want it) |
-| `/riv reset` | Reset the window and alert positions |
-| `/riv probe` | Check which functions/events this game client has |
-| `/riv lang <code\|auto>` | Language |
+| `/riv` (`/mriv`, `/rivals`) | show / hide the list |
+| `/riv test` | test alert (drag it where you want) |
+| `/riv config` | options |
 
-Everything is also in the options page and the list window.
+Every command is also a button in the addon's window or options page (Options > AddOns > Milkshakson).
+
+## Optional integrations
+Milkshakson-Phone (messages in its chat). Everything works with the game alone.
+
+## Install
+CurseForge app, or download the zip from [Releases](../../releases) and extract it into `World of Warcraft\_forever_\Interface\AddOns`.
+
+---
+
+## Português (Brasil)
+
+**Rastreador de rivais de PvP e alerta de jogador inimigo para o WoW: Forever** — como um scanner de raros, mas para jogadores inimigos: quem apareceu, quem te gankou, quem você matou e seus rivais.
+
+### Alerta de inimigo
+- Com PvP ativo, um alerta com som quando aparece um **jogador da facção inimiga**: classe, **nível comparado ao seu**, guilda e **seu placar contra ele**.
+- **Clique no alerta para pôr no alvo** (fora de combate). Alerta de novo só depois de alguns minutos; desligado em campos de batalha, se quiser.
+
+### Seu histórico de PvP
+- **Quem te matou** e **ganks** (5+ níveis acima), **quem você matou** (abates honrosos), com os dois níveis e a zona.
+- **Rivais:** marque quem quiser, ou automático após 3 mortes para o mesmo jogador — alerta mais alto e selo RIVAL.
+- **Todos que você encontrou:** Rivais / Últimas 24 h / Todos, busca, notas.
+
+### Do seu jeito
+- Cores da **Aliança / Horda**, **Novidades** a cada atualização, inglês e português.
+
+**Comandos:** `/riv` (`/mriv`, `/rivals`) mostrar / esconder a lista · `/riv test` alerta de teste (arraste para onde quiser) · `/riv config` opções
+
+---
+
+**More Milkshakson addons for WoW: Forever / Mais addons Milkshakson:** Ready Quests, Run Away Little Girl, Phone, Ninjas, Trader.
+
+MIT License · by JJC

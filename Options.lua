@@ -36,6 +36,8 @@ function ns:BuildOptions(db)
     UI:Note(p, L.CFG_HOW)
     p.y = p.y - 12
 
+    UI:Buttons(p, { { L.ABOUT, function() if ns.ShowAbout then ns:ShowAbout() end end }, { L.WHATS_NEW, function() if ns.ShowWhatsNew then ns:ShowWhatsNew(true) end end } })
+
     UI:Section(p, L.CFG_LOOK)
     UI:Note(p, L.CFG_THEME)
     UI:Radio(p, { { "auto", L.CFG_THEME_AUTO }, { "alliance", L.CFG_THEME_ALLIANCE }, { "horde", L.CFG_THEME_HORDE } },
