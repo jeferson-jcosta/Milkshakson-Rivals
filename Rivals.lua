@@ -177,11 +177,20 @@ local function Build()
     if ns.Theme then ns.Theme:Skin(title, "title") end
     local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
     close:SetPoint("TOPRIGHT", 0, 0)
-    local opt = CreateFrame("Button", "MilkshaksonRivalsOptionsButton", frame, "UIPanelButtonTemplate")
-    opt:SetSize(80, 20)
-    opt:SetPoint("TOPRIGHT", -30, -6)
-    opt:SetText(L.OPTIONS)
+    -- title bar: [title] ... [theme] [gear] [x], centered on the close button
+    local opt = CreateFrame("Button", "MilkshaksonRivalsOptionsButton", frame)
+    opt:SetSize(20, 20)
+    opt:SetPoint("RIGHT", close, "LEFT", -2, 0)
+    opt:SetNormalTexture("Interface\\Buttons\\UI-OptionsButton")
+    opt:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD")
     opt:SetScript("OnClick", function() ns:OpenOptions() end)
+    opt:SetScript("OnEnter", function(self) GameTooltip:SetOwner(self, "ANCHOR_TOP"); GameTooltip:SetText(L.OPTIONS, 1, 1, 1); GameTooltip:Show() end)
+    opt:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    if ns.Theme then
+        local theme = ns.Theme:Switch(frame)
+        theme:SetPoint("RIGHT", opt, "LEFT", -6, 0)
+        frame.theme = theme
+    end
     local function Tab(key, label, x)
         local b = CreateFrame("Button", "MilkshaksonRivalsTab" .. key, frame, "UIPanelButtonTemplate")
         b:SetSize(110, 22)

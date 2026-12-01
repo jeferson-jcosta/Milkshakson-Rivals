@@ -1,6 +1,7 @@
 # Changelog - Milkshakson - Rivals
 
 ## Unreleased
+- **Theme switch in the window header** (faction crest) and the text "Options" button became the gear: [title] ... [theme] [gear] [x]. Shared Theme.lua updated.
 - **Fair play notice** at the top of the options page (and in About): the addon follows the game's rules, only shows what the game already tells you, every action needs your own click. MilkshaksonUI v12.
 
 ## 1.0.0
