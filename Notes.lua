@@ -31,7 +31,7 @@ end
 function ns:ShowWhatsNew(force)
     local UI = MilkshaksonUI
     if not (UI and UI.WhatsNew) then return end
-    UI:WhatsNew({ title = "Rivals", version = Version(), notes = ns.NOTES,
+    UI:WhatsNew({ title = "Rivals", addon = ADDON, accent = ns.Theme and ns.Theme:Get().accent, version = Version(), notes = ns.NOTES,
         db = MilkshaksonRivalsDB and MilkshaksonRivalsDB.settings, lang = ns.localeCode, force = force })
 end
 
@@ -39,7 +39,7 @@ end
 function ns:ShowAbout()
     local UI = MilkshaksonUI
     if not (UI and UI.About and ns.ABOUT) then return end
-    UI:About({ title = "Rivals", version = Version(), about = ns.ABOUT, lang = ns.localeCode })
+    UI:About({ title = "Rivals", addon = ADDON, accent = ns.Theme and ns.Theme:Get().accent, version = Version(), about = ns.ABOUT, lang = ns.localeCode })
 end
 
 local f = CreateFrame("Frame")
