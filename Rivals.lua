@@ -298,6 +298,21 @@ local ev = CreateFrame("Frame")
 ev:RegisterEvent("ADDON_LOADED")
 local ticker
 
+-- a kill seen (the enemy you were fighting is dead)
+function ns.OnKill(e)
+    Say(L.MSG_KILL:format(e.name or "?", ns.Alert.Record(e)))
+    Refresh()
+end
+
+-- /riv quiet: the current area in / out of the list of areas where enemies are ignored
+function ns:ToggleQuiet()
+    local area = Detect:AreaName()
+    if not area or area == "" then return end
+    local list = settings.quietAreas
+    if list[area] then list[area] = nil; Say(L.QUIET_OFF:format(area))
+    else list[area] = true; Say(L.QUIET_ON:format(area)) end
+end
+
 local function OnDeath()
     local e, gank, auto = Detect:OnDeath()
     if not e then return end
@@ -319,7 +334,8 @@ ev:SetScript("OnEvent", function(self, event, ...)
             "PLAYER_FOCUS_CHANGED", "PLAYER_DEAD", "CHAT_MSG_COMBAT_HONOR_GAIN", "PLAYER_REGEN_ENABLED" }) do
             pcall(self.RegisterEvent, self, e)
         end
-        ticker = C_Timer.NewTicker(0.5, function() Detect:ScanPlates() end)
+        ticker = C_Timer.NewTicker(0.5, function() Detect:ScanPlates(); if ns.Flag then ns.Flag:Tick() end end)
+        if ns.Flag then ns.Flag:Update() end
         ns:BuildOptions(settings)
     elseif event == "NAME_PLATE_UNIT_ADDED" then
         Detect:Check((...))
@@ -358,6 +374,8 @@ SlashCmdList.MILKSHAKSONRIVALS = function(msg)
         ns:ResetPositions()
     elseif msg == "probe" then
         ns:Probe()
+    elseif msg == "quiet" then
+        ns:ToggleQuiet()
     elseif msg:match("^lang") then
         local arg = strtrim(msg:sub(5))
         if arg == "" or arg == "auto" then settings.locale = nil else

@@ -1,6 +1,9 @@
 # Changelog - Milkshakson - Rivals
 
 ## Unreleased
+- **Areas without PvP ignored**: enemies in sanctuaries and in goblin towns (Booty Bay, Gadgetzan, Ratchet, Everlook, Steamwheedle Port) give no alert and are not recorded. `/riv quiet` (or the button in the options) adds / removes the area you are in.
+- **Kills counted when you see them**: the enemy you were fighting (your target in combat, or on you) dead = your kill, also when the game sends no honor message (grey level, diminishing returns...). Counted once with the honor message. The last honor messages are kept (`honorLog`) to check this client's format.
+- **PvP flag warning** (PvE servers): when your own PvP flag turns on (you hit an enemy guard or player) a warning in the middle of the screen with sound, and a **sword on screen** while you are flagged, with the time left. Both are options (on).
 - **Theme switch in the window header** (faction crest) and the text "Options" button became the gear: [title] ... [theme] [gear] [x]. Shared Theme.lua updated.
 - **Fair play notice** at the top of the options page (and in About): the addon follows the game's rules, only shows what the game already tells you, every action needs your own click. MilkshaksonUI v12.
 

@@ -23,6 +23,14 @@ function ns:BuildOptions(db)
         { L.CFG_RESET, function() ns:ResetPositions() end },
     })
 
+    UI:Section(p, L.CFG_FLAG)
+    UI:Check(p, L.CFG_FLAG_ALERT, L.CFG_FLAG_ALERT_TIP, function() return db.flagAlert end, function(v) db.flagAlert = v end)
+    UI:Check(p, L.CFG_FLAG_ICON, nil, function() return db.flagIcon end, function(v) db.flagIcon = v; ns.Flag:Update() end)
+
+    UI:Section(p, L.CFG_QUIET)
+    UI:Note(p, L.CFG_QUIET_NOTE)
+    UI:Buttons(p, { { L.CFG_QUIET_BTN, function() ns:ToggleQuiet() end } })
+
     UI:Section(p, L.CFG_RIVALS)
     UI:Slider(p, L.CFG_AUTORIVAL, 0, 10, 1, "%d", function() return db.autoRival end, function(v) db.autoRival = v end,
         L.CFG_AUTORIVAL_TIP)

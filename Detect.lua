@@ -58,8 +58,29 @@ function D:Active()
     return true
 end
 
+-- Where PvP is punished by the guards (goblin towns) or forbidden (sanctuary):
+-- enemies there are ignored. The game gives the subzone name and the zone's PvP type.
+function D:Quiet()
+    local pvpType = Safe(GetZonePVPInfo)
+    if pvpType == "sanctuary" then return true end
+    local list = ns.Store:Settings().quietAreas or {}
+    local sub = Safe(GetSubZoneText)
+    if sub and sub ~= "" and list[sub] then return true end
+    local mini = Safe(GetMinimapZoneText)
+    if mini and mini ~= "" and list[mini] then return true end
+    return false
+end
+
+-- The current area's name for the quiet list (the subzone, else the zone).
+function D:AreaName()
+    local sub = Safe(GetSubZoneText)
+    if sub and sub ~= "" then return sub end
+    return Safe(GetMinimapZoneText) or Zone()
+end
+
 function D:Check(unit)
     if not IsEnemyPlayer(unit) then return end
+    if D:Quiet() then return end
     local info = D:Info(unit)
     if not info then return end
     local e, new = ns.Store:Seen(info)
@@ -72,15 +93,45 @@ function D:Check(unit)
 end
 
 -- Every half second: which enemy players are on me (for the death guess). No saving.
+-- Enemies you were fighting (your target while in combat, or on you): when one
+-- of them is seen dead, it is your kill (the honor message does not always come:
+-- grey levels, diminishing returns, or a format this client writes differently).
+local fight = {}            -- key -> { at = GetTime(), alive = bool }
+local recentKill = {}       -- key -> GetTime() (one kill counted once, from either source)
+local FIGHT_WINDOW = 15
+
 function D:Track(unit)
-    if not IsEnemyPlayer(unit) or not Safe(UnitIsUnit, unit .. "target", "player") then return end
+    if not IsEnemyPlayer(unit) then return end
     local name, realm = Safe(UnitName, unit)
     if not name then return end
     local key = ns.Store.Key({ guid = Safe(UnitGUID, unit), name = name, realm = (realm and realm ~= "") and realm or nil })
-    threat[key] = { at = GetTime(), level = Safe(UnitLevel, unit) }
+    local now = GetTime()
+    local onMe = Safe(UnitIsUnit, unit .. "target", "player")
+    if onMe then threat[key] = { at = now, level = Safe(UnitLevel, unit) } end
+    local dead = Safe(UnitIsDeadOrGhost, unit) == true
+    local f = fight[key]
+    if not dead then
+        local mine = Safe(UnitIsUnit, "target", unit) and Safe(UnitAffectingCombat, "player")
+        if onMe or mine then fight[key] = { at = now, alive = true }
+        elseif f then f.alive = true end
+    elseif f and f.alive and now - f.at <= FIGHT_WINDOW then
+        f.alive = false
+        local e = ns.Store:Get(key) or D:Check(unit)
+        if e and D:CountKill(e, "seen") and ns.OnKill then ns.OnKill(e) end
+    end
+end
+
+-- Counts a kill unless the same one was just counted (honor message + seen dead).
+function D:CountKill(e, how)
+    local now = GetTime()
+    if recentKill[e.key] and now - recentKill[e.key] < 60 then return false end
+    recentKill[e.key] = now
+    ns.Store:Kill(e, MyLevel(), Zone(), how)
+    return true
 end
 
 function D:ScanPlates()
+    if D:Quiet() then return end
     if C_NamePlate and C_NamePlate.GetNamePlates then
         for _, plate in ipairs(Safe(C_NamePlate.GetNamePlates) or {}) do
             local unit = plate.namePlateUnitToken or (plate.UnitFrame and plate.UnitFrame.unit)
@@ -127,13 +178,21 @@ function D:KillName(msg)
 end
 
 function D:OnHonor(msg)
+    -- the last raw messages are kept (diagnostics: the format on this client)
+    local s = ns.Store:Settings()
+    if type(msg) == "string" and not issecret(msg) then
+        s.honorLog = s.honorLog or {}
+        table.insert(s.honorLog, 1, msg)
+        for i = #s.honorLog, 11, -1 do s.honorLog[i] = nil end
+    end
     local name = D:KillName(msg)
     if not name then return nil end
+    name = name:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
     local e = ns.Store:FindByName(name)
     if not e then
         e = ns.Store:Seen({ name = name:match("^([^%-]+)") or name, zone = Zone(), mapID = MapID(), myLevel = MyLevel() })
     end
-    ns.Store:Kill(e, MyLevel(), Zone())
+    if not D:CountKill(e, "honor") then return nil end
     return e
 end
 
@@ -142,7 +201,7 @@ function D:ThreatFor(key) return threat[key] end
 ---------------------------------------------------------------------------
 -- /riv probe: what this client gives.
 ---------------------------------------------------------------------------
-D.PROBE = { "C_NamePlate.GetNamePlates", "UnitIsPVP", "UnitFactionGroup", "UnitIsEnemy", "GetGuildInfo",
+D.PROBE = { "C_NamePlate.GetNamePlates", "UnitIsPVP", "GetPVPTimer", "GetZonePVPInfo", "GetSubZoneText", "UnitIsDeadOrGhost", "UnitFactionGroup", "UnitIsEnemy", "GetGuildInfo",
     "UnitRace", "UnitClass", "UnitLevel", "UnitGUID", "IsInInstance", "C_DeathRecap.GetRecapEvents",
     "DeathRecap_GetEvents", "GetPVPLifetimeStats", "issecretvalue" }
 D.PROBE_EVENTS = { "NAME_PLATE_UNIT_ADDED", "PLAYER_TARGET_CHANGED", "UPDATE_MOUSEOVER_UNIT", "PLAYER_DEAD",

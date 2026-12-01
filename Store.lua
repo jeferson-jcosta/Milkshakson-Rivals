@@ -14,9 +14,13 @@ local DEFAULTS = {
     autoRival = 3,         -- deaths by the same player that make him a rival (0 = off)
     gankLevels = 5,        -- he was this many levels above you when he killed you = gank
     maxEnemies = 3000,
+    flagAlert = true,      -- warn when your own PvP flag turns on (PvE servers: you hit a guard...)
+    flagIcon = true,       -- a sword on screen while you are flagged
     point = nil, winPoint = nil, locale = nil,
 }
 S.DEFAULTS = DEFAULTS
+S.QUIET_DEFAULT = { "Booty Bay", "Gadgetzan", "Ratchet", "Everlook", "Steamwheedle Port",
+    "Angra do Butim", "Vila Catraca", "Visteterna", "Porto Bondebico" }
 local MAX_EVENTS = 20
 
 local db
@@ -26,6 +30,12 @@ function S:Init()
     db = MilkshaksonRivalsDB
     db.enemies = db.enemies or {}
     db.settings = db.settings or {}
+    -- towns where the guards punish PvP (goblin towns): enemies there are ignored.
+    -- Subzone names as the game writes them (enUS + ptBR); /riv quiet adds or removes the current one.
+    if db.settings.quietAreas == nil then
+        db.settings.quietAreas = {}
+        for _, n in ipairs(S.QUIET_DEFAULT) do db.settings.quietAreas[n] = true end
+    end
     for k, v in pairs(DEFAULTS) do
         if db.settings[k] == nil then db.settings[k] = v end
     end
@@ -103,9 +113,9 @@ function S:Death(e, myLevel, zone, how)
 end
 
 -- I killed him.
-function S:Kill(e, myLevel, zone)
+function S:Kill(e, myLevel, zone, how)
     e.kills = (e.kills or 0) + 1
-    AddEvent(e, { t = time(), k = "kill", his = e.level, my = myLevel, zone = zone })
+    AddEvent(e, { t = time(), k = "kill", his = e.level, my = myLevel, zone = zone, how = how })
 end
 
 function S:SetRival(e, v)
