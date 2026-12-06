@@ -335,7 +335,11 @@ ev:SetScript("OnEvent", function(self, event, ...)
             "PLAYER_FOCUS_CHANGED", "PLAYER_DEAD", "CHAT_MSG_COMBAT_HONOR_GAIN", "PLAYER_REGEN_ENABLED" }) do
             pcall(self.RegisterEvent, self, e)
         end
-        ticker = C_Timer.NewTicker(0.5, function() Detect:ScanPlates(); if ns.Flag then ns.Flag:Tick() end end)
+        -- (timed: MilkshaksonRivalsDB.perf, to find lag)
+        local perf = MilkshaksonUI and MilkshaksonUI.Perf and MilkshaksonUI:Perf()
+        if perf then perf:Attach(Store:DB()) end
+        local function Scan() Detect:ScanPlates(); if ns.Flag then ns.Flag:Tick() end end
+        ticker = C_Timer.NewTicker(0.5, perf and perf:Wrap("nameplate scan", Scan) or Scan)
         if ns.Flag then ns.Flag:Update() end
         ns:BuildOptions(settings)
     elseif event == "NAME_PLATE_UNIT_ADDED" then

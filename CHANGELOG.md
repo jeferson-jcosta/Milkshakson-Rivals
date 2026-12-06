@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Translation packs:** a separate addon (for example "Milkshakson-Translations") can add a new language without changing this one; the language picker in the options lists it (shared MilkshaksonUI v15, see README).
+- **Goblin towns in any client language:** the quiet towns are also taken from the game by area ID, so they work in every client language (the list had only English and Portuguese names).
+- Less work in busy PvP areas: the enemy list is trimmed once per 25 new enemies instead of on each.
+
 - **Windows fit your monitor:** on a smaller screen (or a bigger UI scale) a window bigger than the screen gets smaller / scaled down to fit and stays inside the screen; again when the resolution or UI scale changes (shared MilkshaksonUI v14).
 
 - **What's new window redesigned:** header in the addon's theme color with its icon, a card per version, headings, quotes and bullets (shared MilkshaksonUI v13). README with emoji headings.

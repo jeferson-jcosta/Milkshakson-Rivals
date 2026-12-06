@@ -21,6 +21,7 @@ local DEFAULTS = {
 S.DEFAULTS = DEFAULTS
 S.QUIET_DEFAULT = { "Booty Bay", "Gadgetzan", "Ratchet", "Everlook", "Steamwheedle Port",
     "Angra do Butim", "Vila Catraca", "Visteterna", "Porto Bondebico" }
+S.QUIET_AREA_IDS = { 35, 976, 392, 2255 } -- Booty Bay, Gadgetzan, Ratchet, Everlook (AreaTable IDs)
 local MAX_EVENTS = 20
 
 local db
@@ -35,6 +36,17 @@ function S:Init()
     if db.settings.quietAreas == nil then
         db.settings.quietAreas = {}
         for _, n in ipairs(S.QUIET_DEFAULT) do db.settings.quietAreas[n] = true end
+    end
+    -- the same towns in the game's language (any client): names from the game by area ID,
+    -- added once per client language (one you removed with /riv quiet stays removed)
+    local loc = GetLocale and GetLocale() or "enUS"
+    db.settings.quietSeeded = db.settings.quietSeeded or {}
+    if not db.settings.quietSeeded[loc] and C_Map and C_Map.GetAreaInfo then
+        db.settings.quietSeeded[loc] = true
+        for _, id in ipairs(S.QUIET_AREA_IDS) do
+            local ok, n = pcall(C_Map.GetAreaInfo, id)
+            if ok and type(n) == "string" and n ~= "" then db.settings.quietAreas[n] = true end
+        end
     end
     for k, v in pairs(DEFAULTS) do
         if db.settings[k] == nil then db.settings[k] = v end
@@ -92,7 +104,11 @@ function S:Seen(info)
     e.zone, e.mapID = info.zone or e.zone, info.mapID or e.mapID
     e.last = time()
     e.seen = (e.seen or 0) + 1
-    if new then S:Prune() end
+    -- trimming walks the whole list: once per 25 new enemies, not on each (busy PvP areas)
+    if new then
+        S.newSincePrune = (S.newSincePrune or 0) + 1
+        if S.newSincePrune >= 25 then S.newSincePrune = 0; S:Prune() end
+    end
     return e, new
 end
 

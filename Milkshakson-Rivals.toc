@@ -6,6 +6,7 @@
 ## Author: JJC
 ## Version: 1.0.0
 ## IconTexture: Interface\Icons\Ability_DualWield
+## OptionalDeps: Milkshakson-Translations
 ## SavedVariables: MilkshaksonRivalsDB
 ## AddonCompartmentFunc: MilkshaksonRivals_OnAddonCompartmentClick
 
