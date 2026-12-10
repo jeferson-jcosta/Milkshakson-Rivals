@@ -2,8 +2,6 @@
 
 ## Unreleased
 
-- **No more "blocked action" risk (shared MilkshaksonUI v16):** the addons' dialogs (copy link, confirmations) are their own windows; the game's popup system is never used (using it could make the game block one of its own actions, blame the addon and offer to disable it). If the game ever blocks something from a Milkshakson addon, the chat says which function, so it gets fixed.
-- The "PvP flag ON" warning in the middle of the screen is the addon's own text (the game's raid warning code is not used).
 - **Translation packs:** a separate addon (for example "Milkshakson-Translations") can add a new language without changing this one; the language picker in the options lists it (shared MilkshaksonUI v15, see README).
 - **Goblin towns in any client language:** the quiet towns are also taken from the game by area ID, so they work in every client language (the list had only English and Portuguese names).
 - Less work in busy PvP areas: the enemy list is trimmed once per 25 new enemies instead of on each.

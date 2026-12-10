@@ -73,9 +73,10 @@ function F:Update()
     local s = Settings()
     local on = F:IsOn() and not InBattle()
     if on and not wasOn and wasOn ~= nil and s.flagAlert then
-        -- turned on: a warning in the middle of the screen (our own frame, never the
-        -- game's raid warning code), a sound and a chat line
-        if MilkshaksonUI and MilkshaksonUI.Notice then MilkshaksonUI:Notice(L.FLAG_ON, 1, 0.3, 0.1) end
+        -- turned on: the raid warning in the middle of the screen, a sound and a chat line
+        if RaidNotice_AddMessage and RaidWarningFrame then
+            pcall(RaidNotice_AddMessage, RaidWarningFrame, L.FLAG_ON, ChatTypeInfo and ChatTypeInfo.RAID_WARNING or { r = 1, g = 0.3, b = 0.1 })
+        end
         if s.sound and PlaySound then pcall(PlaySound, (SOUNDKIT and SOUNDKIT.RAID_WARNING) or 8959) end
         if ns.Say then ns.Say(L.FLAG_ON) end
     elseif not on and wasOn and s.flagAlert and ns.Say then
