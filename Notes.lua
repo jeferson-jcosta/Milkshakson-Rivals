@@ -4,6 +4,21 @@
 local ADDON, ns = ...
 
 ns.NOTES = {
+    { v = "1.1.0",
+      en = {
+        "**Quiet areas:** no alerts and nothing recorded in sanctuaries and goblin towns (Booty Bay, Gadgetzan, Ratchet, Everlook...), in any client language. `/riv quiet` (or the button in Options) adds or removes the area you are in.",
+        "**PvP flag warning** (PvE servers): when your own PvP flag turns on, a warning with sound, and a sword on screen with the time left while you are flagged.",
+        "**Kills counted when you see them:** the enemy you were fighting dead = your kill, also when the game sends no honor message.",
+        "**Theme switch** (faction crest) beside the gear in the window header; windows fit your monitor; redesigned What's new; fair play notice in Options.",
+        "**Translation packs:** a separate addon can add a new language; the language picker lists it.",
+      },
+      pt = {
+        "**Áreas tranquilas:** sem alertas e nada salvo em santuários e cidades goblin (Angra do Butim, Geringontzan, Vila Catraca, Visteterna...), em qualquer idioma do jogo. `/riv quiet` (ou o botão nas Opções) adiciona ou remove a área onde você está.",
+        "**Aviso de PvP ativado** (servidores PvE): quando seu PvP liga, um aviso com som, e uma espada na tela com o tempo restante enquanto estiver ativo.",
+        "**Abates contados quando você vê:** o inimigo que você enfrentava morreu = abate seu, mesmo sem mensagem de honra do jogo.",
+        "**Troca de tema** (brasão da facção) ao lado da engrenagem no topo da janela; janelas cabem no monitor; Novidades redesenhadas; aviso de jogo limpo nas Opções.",
+        "**Pacotes de tradução:** um addon separado pode adicionar um idioma novo; o seletor de idioma mostra ele.",
+      } },
     { v = "1.0.0",
       en = {
         "**Welcome to Rivals!** A rare scanner, but for enemy players.",
