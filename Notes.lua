@@ -4,6 +4,13 @@
 local ADDON, ns = ...
 
 ns.NOTES = {
+    { v = "1.1.1",
+      en = {
+        "**Options in tabs:** the settings page is grouped by subject instead of one long page; the open tab is kept when you change the language.",
+      },
+      pt = {
+        "**Opções em abas:** a página de configurações fica agrupada por assunto, em vez de uma página longa; a aba aberta continua ao trocar o idioma.",
+      } },
     { v = "1.1.0",
       en = {
         "**Quiet areas:** no alerts and nothing recorded in sanctuaries and goblin towns (Booty Bay, Gadgetzan, Ratchet, Everlook...), in any client language. `/riv quiet` (or the button in Options) adds or removes the area you are in.",
